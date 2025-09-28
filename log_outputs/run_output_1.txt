@@ -1,0 +1,226 @@
+[__init__()] self.cfg: 
+ lr: 0.0001
+c_in: 6
+zfar: 'Infinity'
+debug: null
+n_view: 1
+run_id: 3wy8qqex
+use_BN: true
+exp_name: 2024-01-11-20-02-45
+n_epochs: 62
+save_dir: /home/bowenw/debug/2024-01-11-20-02-45/
+use_mask: false
+loss_type: pairwise_valid
+optimizer: adam
+batch_size: 64
+crop_ratio: 1.1
+enable_amp: true
+use_normal: false
+max_num_key: null
+warmup_step: -1
+input_resize:
+- 160
+- 160
+max_step_val: 1000
+vis_interval: 1000
+weight_decay: 0
+normalize_xyz: true
+resume_run_id: null
+clip_grad_norm: 'Infinity'
+lr_epoch_decay: 500
+render_backend: nvdiffrast
+train_num_pair: 5
+lr_decay_epochs:
+- 50
+n_epochs_warmup: 1
+make_pair_online: false
+gradient_max_norm: 'Infinity'
+max_step_per_epoch: 10000
+n_rendering_workers: 1
+save_epoch_interval: 100
+n_dataloader_workers: 100
+split_objects_across_gpus: true
+ckpt_dir: /data/users/atembulk/dev/FoundationPose/learning/training/../../weights/2024-01-11-20-02-45/model_best.pth
+
+[__init__()] self.h5_file:None
+[__init__()] Using pretrained model from /data/users/atembulk/dev/FoundationPose/learning/training/../../weights/2024-01-11-20-02-45/model_best.pth
+[__init__()] init done
+[__init__()] welcome
+[__init__()] self.cfg: 
+ lr: 0.0001
+c_in: 6
+zfar: .inf
+debug: null
+w_rot: 0.1
+n_view: 1
+run_id: null
+use_BN: true
+rot_rep: axis_angle
+ckpt_dir: /data/users/atembulk/dev/FoundationPose/learning/training/../../weights/2023-10-28-18-33-37/model_best.pth
+exp_name: 2023-10-28-18-33-37
+save_dir: /tmp/2023-10-28-18-33-37/
+loss_type: l2
+optimizer: adam
+trans_rep: tracknet
+batch_size: 64
+crop_ratio: 1.2
+use_normal: false
+BN_momentum: 0.1
+max_num_key: null
+warmup_step: -1
+input_resize:
+- 160
+- 160
+max_step_val: 1000
+normal_uint8: false
+vis_interval: 1000
+weight_decay: 0
+n_max_objects: null
+normalize_xyz: true
+clip_grad_norm: 'Infinity'
+rot_normalizer: 0.3490658503988659
+trans_normalizer:
+- 0.019999999552965164
+- 0.019999999552965164
+- 0.05000000074505806
+max_step_per_epoch: 25000
+val_epoch_interval: 10
+n_dataloader_workers: 60
+enable_amp: true
+use_mask: false
+
+[__init__()] self.h5_file:
+[__init__()] Using pretrained model from /data/users/atembulk/dev/FoundationPose/learning/training/../../weights/2023-10-28-18-33-37/model_best.pth
+[__init__()] init done
+Warp 1.0.2 initialized:
+   CUDA Toolkit 11.5, Driver 12.9
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA GeForce RTX 4060 Ti" (16 GiB, sm_89, mempool enabled)
+   Kernel cache:
+     /eng/home/atembulk/.cache/warp/1.0.2
+[reset_object()] self.diameter:1.3727568747731695, vox_size:0.06863784373865847
+[reset_object()] self.pts:torch.Size([5, 3])
+[reset_object()] reset done
+[make_rotation_grid()] cam_in_obs:(42, 4, 4)
+[make_rotation_grid()] rot_grid:(252, 4, 4)
+[make_rotation_grid()] after cluster, rot_grid:(252, 4, 4)
+[make_rotation_grid()] self.rot_grid: torch.Size([252, 4, 4])
+[<module>()] estimator initialization done
+[<module>()] i:0
+[register()] Welcome
+[register()] poses:(252, 4, 4)
+[register()] after viewpoint, add_errs min:-1.0
+[predict()] ob_in_cams:(252, 4, 4)
+[predict()] self.cfg.use_normal:False
+[predict()] trans_normalizer:[0.019999999552965164, 0.019999999552965164, 0.05000000074505806], rot_normalizer:0.3490658503988659
+[predict()] making cropped data
+[make_crop_data_batch()] Welcome make_crop_data_batch
+[make_crop_data_batch()] make tf_to_crops done
+[make_crop_data_batch()] render done
+[make_crop_data_batch()] warp done
+[make_crop_data_batch()] pose batch data done
+[predict()] forward start
+[predict()] forward done
+[predict()] making cropped data
+[make_crop_data_batch()] Welcome make_crop_data_batch
+[make_crop_data_batch()] make tf_to_crops done
+[make_crop_data_batch()] render done
+[make_crop_data_batch()] warp done
+[make_crop_data_batch()] pose batch data done
+[predict()] forward start
+[predict()] forward done
+[predict()] making cropped data
+[make_crop_data_batch()] Welcome make_crop_data_batch
+[make_crop_data_batch()] make tf_to_crops done
+[make_crop_data_batch()] render done
+[make_crop_data_batch()] warp done
+[make_crop_data_batch()] pose batch data done
+[predict()] forward start
+[predict()] forward done
+[predict()] making cropped data
+[make_crop_data_batch()] Welcome make_crop_data_batch
+[make_crop_data_batch()] make tf_to_crops done
+[make_crop_data_batch()] render done
+[make_crop_data_batch()] warp done
+[make_crop_data_batch()] pose batch data done
+[predict()] forward start
+[predict()] forward done
+[predict()] making cropped data
+[make_crop_data_batch()] Welcome make_crop_data_batch
+[make_crop_data_batch()] make tf_to_crops done
+[make_crop_data_batch()] render done
+[make_crop_data_batch()] warp done
+[make_crop_data_batch()] pose batch data done
+[predict()] forward start
+[predict()] forward done
+[predict()] ob_in_cams:(252, 4, 4)
+[predict()] self.cfg.use_normal:False
+[predict()] making cropped data
+[make_crop_data_batch()] Welcome make_crop_data_batch
+[make_crop_data_batch()] make tf_to_crops done
+[make_crop_data_batch()] render done
+[make_crop_data_batch()] pose batch data done
+[find_best_among_pairs()] pose_data.rgbAs.shape[0]: 252
+[predict()] forward done
+[register()] final, add_errs min:-1.0
+[register()] sort ids:tensor([170, 203,   5,   8, 104,  58, 131, 178,  28,  37,  61, 166, 205, 100,
+        133, 241, 173, 200, 236, 161, 218, 121, 184, 191, 211,  15,  52,  67,
+         88, 151,  18, 148, 163, 223, 232, 244,  97, 136, 196, 247,  95, 116,
+         40, 155,  25, 230, 182, 215, 146,  59,  62,  89, 122, 159, 227, 234,
+        107,  83, 128,   1,  53,  68,  80,   0,   9,  10,  14,  16,  17,  20,
+         23,  51,  66, 190, 217,  19,  91, 118, 194, 199, 251,  74,  77, 101,
+        134, 135, 172, 176,  56,  65,  73,  76,  96, 108, 141, 188, 209, 216,
+        221,  45,  84, 123, 189, 231,  30,  50,  90, 117, 150, 197, 248,  27,
+         36,  71,  81, 145, 149, 226,  13,  32,  47, 164, 175, 198, 208, 224,
+        245,  78, 112, 139, 171,  22,  86, 125,  41,  94, 115,  26,  60,  92,
+        102, 119, 129, 228,  12,  21,  46,  57,  87, 143, 153, 162, 179, 195,
+        206, 243, 246,  31,  49,  70,  72, 110, 167, 242,  75,  99, 105, 120,
+        126, 132, 152, 233,  34,  93, 106, 114, 174, 185, 212,  33,  35,  42,
+         43,  44, 127, 154, 207, 229,   7,  38,  54,  63, 192, 249, 250,   4,
+         29, 165, 181, 183, 193, 210, 240,  79, 147, 214, 222,  82, 113, 124,
+        140, 156, 177, 204, 235, 237,   2,  11,  85, 157, 160, 238,   3,   6,
+         98, 137, 169, 186, 187, 202, 219,  48,  69, 158, 220, 109, 142, 103,
+        130, 144, 225, 239,  55,  64, 111, 138,  24,  39, 168, 180, 201, 213])
+[register()] sorted scores:tensor([131.1094, 131.1094, 131.0938, 131.0938, 131.0469, 131.0312, 131.0312,
+        131.0312, 131.0000, 131.0000, 131.0000, 131.0000, 131.0000, 130.9844,
+        130.9844, 130.9844, 130.9688, 130.9688, 130.9375, 130.9219, 130.9219,
+        130.9062, 130.9062, 130.9062, 130.9062, 130.8906, 130.8906, 130.8906,
+        130.8906, 130.8906, 130.8750, 130.8750, 130.8750, 130.8750, 130.8750,
+        130.8750, 130.8438, 130.8438, 130.8438, 130.8438, 130.8281, 130.8281,
+        130.8125, 130.8125, 130.7969, 130.7969, 130.7812, 130.7656, 130.7344,
+        130.7188, 130.7188, 130.7188, 130.7188, 130.7031, 130.7031, 130.7031,
+        130.6875, 130.6719, 130.6719, 130.6562, 130.6562, 130.6562, 130.6562,
+        130.6406, 130.6406, 130.6406, 130.6406, 130.6406, 130.6406, 130.6406,
+        130.6406, 130.6406, 130.6406, 130.6406, 130.6406, 130.6250, 130.6250,
+        130.6250, 130.6250, 130.6250, 130.6250, 130.6094, 130.6094, 130.6094,
+        130.6094, 130.6094, 130.6094, 130.6094, 130.5938, 130.5938, 130.5938,
+        130.5938, 130.5938, 130.5938, 130.5938, 130.5938, 130.5938, 130.5938,
+        130.5938, 130.5781, 130.5781, 130.5781, 130.5781, 130.5781, 130.5625,
+        130.5625, 130.5625, 130.5625, 130.5625, 130.5625, 130.5625, 130.5469,
+        130.5469, 130.5469, 130.5469, 130.5469, 130.5469, 130.5469, 130.5312,
+        130.5312, 130.5312, 130.5312, 130.5312, 130.5312, 130.5312, 130.5312,
+        130.5312, 130.5156, 130.5156, 130.5156, 130.5156, 130.5000, 130.5000,
+        130.5000, 130.4844, 130.4844, 130.4844, 130.4531, 130.4531, 130.4531,
+        130.4531, 130.4531, 130.4531, 130.4531, 130.4375, 130.4375, 130.4375,
+        130.4375, 130.4375, 130.4375, 130.4375, 130.4375, 130.4375, 130.4375,
+        130.4375, 130.4375, 130.4375, 130.4219, 130.4219, 130.4219, 130.4219,
+        130.4219, 130.4219, 130.4219, 130.4062, 130.4062, 130.4062, 130.4062,
+        130.4062, 130.4062, 130.4062, 130.4062, 130.3906, 130.3906, 130.3906,
+        130.3906, 130.3906, 130.3906, 130.3906, 130.3750, 130.3750, 130.3750,
+        130.3750, 130.3750, 130.3750, 130.3750, 130.3750, 130.3750, 130.3594,
+        130.3594, 130.3594, 130.3594, 130.3594, 130.3594, 130.3594, 130.3438,
+        130.3438, 130.3438, 130.3438, 130.3438, 130.3438, 130.3438, 130.3438,
+        130.3281, 130.3281, 130.3281, 130.3281, 130.3125, 130.3125, 130.3125,
+        130.3125, 130.3125, 130.3125, 130.3125, 130.3125, 130.3125, 130.2969,
+        130.2969, 130.2969, 130.2969, 130.2969, 130.2969, 130.2812, 130.2812,
+        130.2812, 130.2812, 130.2656, 130.2656, 130.2656, 130.2656, 130.2656,
+        130.2500, 130.2500, 130.2500, 130.2500, 130.2344, 130.2344, 130.2188,
+        130.2188, 130.2188, 130.2188, 130.2188, 130.2031, 130.2031, 130.2031,
+        130.2031, 130.1719, 130.1719, 130.1719, 130.1719, 130.1719, 130.1719])
+qt.qpa.xcb: could not connect to display localhost:10.0
+qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "/data/users/atembulk/envs/fpose/lib/python3.9/site-packages/cv2/qt/plugins" even though it was found.
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: xcb.
+

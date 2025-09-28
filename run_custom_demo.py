@@ -10,13 +10,14 @@
 from estimater import *
 from datareader import *
 import argparse
+import time
 
 
 if __name__=='__main__':
   parser = argparse.ArgumentParser()
   code_dir = os.path.dirname(os.path.realpath(__file__))
-  parser.add_argument('--mesh_file', type=str, default=f'{code_dir}/demo_data/mustard0/mesh/textured_simple.obj')
-  parser.add_argument('--test_scene_dir', type=str, default=f'{code_dir}/demo_data/mustard0')
+  parser.add_argument('--mesh_file', type=str, default=f'{code_dir}/demo_data/pyramid_2/mesh/Pyramid.obj')
+  parser.add_argument('--test_scene_dir', type=str, default=f'{code_dir}/demo_data/pyramid_2')
   parser.add_argument('--est_refine_iter', type=int, default=5)
   parser.add_argument('--track_refine_iter', type=int, default=2)
   parser.add_argument('--debug', type=int, default=1)
@@ -26,7 +27,19 @@ if __name__=='__main__':
   set_logging_format()
   set_seed(0)
 
-  mesh = trimesh.load(args.mesh_file)
+  # mesh = trimesh.load(args.mesh_file)
+  mesh = trimesh.load(args.mesh_file, process=False)
+
+  if isinstance(mesh, trimesh.Scene):
+    # Collect all Trimesh geometries
+    geoms = list(mesh.geometry.values())
+    if len(geoms) == 0:
+        raise RuntimeError(f"No geometries found in scene: {mesh_path}")
+    mesh = trimesh.util.concatenate(geoms)
+
+  # Ensure we have normals (Trimesh will compute on access if missing)
+  verts = np.asarray(mesh.vertices)               # (N, 3)
+  normals = np.asarray(mesh.vertex_normals)  
 
   debug = args.debug
   debug_dir = args.debug_dir
@@ -38,10 +51,22 @@ if __name__=='__main__':
   scorer = ScorePredictor()
   refiner = PoseRefinePredictor()
   glctx = dr.RasterizeCudaContext()
-  est = FoundationPose(model_pts=mesh.vertices, model_normals=mesh.vertex_normals, mesh=mesh, scorer=scorer, refiner=refiner, debug_dir=debug_dir, debug=debug, glctx=glctx)
+  est = FoundationPose(
+      model_pts=verts,
+      model_normals=normals,
+      mesh=mesh,                    # if your API wants the Trimesh too
+      scorer=scorer,
+      refiner=refiner,
+      debug_dir=debug_dir,
+      debug=debug,
+      glctx=glctx
+  )  
+  
   logging.info("estimator initialization done")
 
   reader = YcbineoatReader(video_dir=args.test_scene_dir, shorter_side=None, zfar=np.inf)
+  video_name = f'./outputs/result_{time.strftime("%H_%M_%S")}.mp4'
+  output = cv2.VideoWriter(video_name, cv2.VideoWriter_fourcc(*'mp4v'), 30 , (640, 480))
 
   for i in range(len(reader.color_files)):
     logging.info(f'i:{i}')
@@ -71,7 +96,9 @@ if __name__=='__main__':
       vis = draw_xyz_axis(color, ob_in_cam=center_pose, scale=0.1, K=reader.K, thickness=3, transparency=0, is_input_rgb=True)
       cv2.namedWindow('1', cv2.WINDOW_NORMAL)
       disp = vis if vis.dtype == np.uint8 else np.clip(vis * 255, 0, 255).astype(np.uint8)
-      cv2.imshow('1', disp[..., ::-1])   # RGB->BGR
+      frame = disp[..., ::-1]
+      cv2.imshow('1', frame)   # RGB->BGR
+      output.write(frame)
       cv2.waitKey(1)
 
 
@@ -79,3 +106,6 @@ if __name__=='__main__':
       os.makedirs(f'{debug_dir}/track_vis', exist_ok=True)
       imageio.imwrite(f'{debug_dir}/track_vis/{reader.id_strs[i]}.png', vis)
 
+  cv2.destroyAllWindows()
+  output.release()
+  print('Saved video to', video_name)
